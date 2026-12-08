@@ -1,0 +1,11 @@
+.venv/
+.venv-modal/
+__pycache__/
+.pytest_cache/
+data/
+*.egg-info/
+*.log
+test-results/
+.tmp-pytest/
+.tmp/
+.worktrees/

@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.sh text eol=lf
+scripts/mq text eol=lf
+programs/** -text
+docker/** text eol=lf
+.github/** text eol=lf

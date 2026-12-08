@@ -1,0 +1,135 @@
+{
+  "task": "image.generate@1",
+  "revision": 1,
+  "description": "Generate images from a text prompt.",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000
+      },
+      "negative_prompt": {
+        "type": "string",
+        "maxLength": 100000
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 18446744073709551615,
+        "description": "Omit for a random seed; the result reports the seed used."
+      },
+      "model": {
+        "type": "string",
+        "maxLength": 300,
+        "description": "A model by name; omit for the implementation's default. No closed list: offers say which they have."
+      },
+      "adapters": {
+        "type": "array",
+        "maxItems": 64,
+        "description": "Style adapters by name, each with a scale.",
+        "items": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "scale": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            }
+          }
+        }
+      },
+      "num_inference_steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "guidance_scale": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "output_format": {
+        "type": "string",
+        "pattern": "^image/[a-z0-9.+-]+$",
+        "description": "A MIME type; default image/png."
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 16,
+        "maximum": 16384
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 16,
+        "maximum": 16384
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]{0,3}:[1-9][0-9]{0,3}$",
+        "description": "\"W:H\", e.g. \"16:9\" (Stability, fal). Ignored when width and height are given."
+      },
+      "num_images": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64,
+        "description": "OpenAI n, fal num_images."
+      },
+      "control": {
+        "type": "object",
+        "description": "Guide the layout with the 'control' input image.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "canny, depth, pose, ... or omit for the implementation's default."
+          },
+          "strength": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          }
+        }
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  },
+  "inputs": {
+    "control": {
+      "mime": [
+        "image/*"
+      ],
+      "required": false
+    },
+    "reference": {
+      "mime": [
+        "image/*"
+      ],
+      "required": false,
+      "description": "A second image to follow (a person, a pose, a style)."
+    }
+  },
+  "outputs": {
+    "image": {
+      "mime": [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif"
+      ],
+      "many": true
+    }
+  }
+}

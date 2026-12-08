@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "machine-queue": {
+      "command": "/path/to/machine-queue/.venv/bin/python",
+      "args": ["-m", "machine_queue.cli", "mcp", "--gateway"]
+    }
+  }
+}

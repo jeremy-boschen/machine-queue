@@ -1,0 +1,117 @@
+{
+  "task": "blender.render@1",
+  "revision": 1,
+  "description": "Render frames of a Blender scene with a render script you send, in background mode on a cloud GPU (paid pool runpod-render). Blender runs `blender -b --factory-startup scene.blend --python-exit-code 1 --python <script> -- <job JSON>`; the job JSON is your args plus out_dir, frames, device (OPTIX or CUDA) and assets_dir. The script renders each frame into out_dir; every file it writes there comes back, hash-checked, as tar bundles (MANIFEST.json first), plus a report. One job is one chunk of frames: split a clip into several jobs and they share warm pods.",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "frames"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "frames": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 500,
+        "uniqueItems": true,
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "description": "The frame numbers this job renders, in order."
+      },
+      "args": {
+        "type": "object",
+        "description": "Passed to the script in the job JSON (e.g. res, spp, fps, set). out_dir, frames, device and assets_dir are set by the pool."
+      },
+      "names": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^(script|asset[1-8])$"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9 ._+-]{0,120}$"
+        },
+        "description": "File names for the script and assets, e.g. {\"script\": \"render2.py\", \"asset1\": \"comp2.py\"}. They sit beside scene.blend, so the scene's // paths find them. Default: render.py and the slot name."
+      }
+    }
+  },
+  "inputs": {
+    "scene": {
+      "mime": [
+        "*/*"
+      ],
+      "required": true
+    },
+    "script": {
+      "mime": [
+        "*/*"
+      ],
+      "required": true
+    },
+    "asset1": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "asset2": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "asset3": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "asset4": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "asset5": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "asset6": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "asset7": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "asset8": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    }
+  },
+  "outputs": {
+    "frames": {
+      "mime": [
+        "application/x-tar"
+      ],
+      "many": true
+    },
+    "report": {
+      "mime": [
+        "application/json"
+      ]
+    }
+  }
+}

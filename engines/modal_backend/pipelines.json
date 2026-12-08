@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "gpu": "L40S",
+  "default_pipeline": "video-ref2va-v1",
+  "pipelines": {
+    "video-ref2va-v1": {
+      "runtime": "native-comfy-v1",
+      "runtime_sha256": "b1c34c4046b4541015d788d8e026cc1e65cbfb25adf0c37a5a8327899c65f99f",
+      "nodes": [
+        "BasicGuider",
+        "BasicScheduler",
+        "CLIPLoader",
+        "CreateVideo",
+        "EmptyImage",
+        "KSamplerSelect",
+        "LoadAudio",
+        "LoadImage",
+        "ExampleVideoReferenceToVideo",
+        "PreviewImage",
+        "RandomNoise",
+        "SamplerCustomAdvanced",
+        "SaveAudio",
+        "SaveImage",
+        "SaveVideo",
+        "UNETLoader",
+        "VAEDecode",
+        "VAEDecodeAudio",
+        "VAELoader"
+      ],
+      "models": {
+        "files": [
+          {
+            "path": "diffusion_models/example_video_ref2va.safetensors",
+            "bytes": 20958205608,
+            "sha256": "f86f2f79ebd2d76eb8eeb46091e83982e6ff51d255747e7b16e92834b392b8e9",
+            "url": "https://huggingface.co/example-org/example-video/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/diffusion_models/example_video_ref2va.safetensors"
+          },
+          {
+            "path": "text_encoders/example_text_encoder.safetensors",
+            "bytes": 15687142551,
+            "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
+            "url": "https://huggingface.co/example-org/example-video/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/text_encoders/example_text_encoder.safetensors"
+          },
+          {
+            "path": "vae/example_video_vae.safetensors",
+            "bytes": 5207808496,
+            "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+            "url": "https://huggingface.co/example-org/example-video/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/example_video_vae.safetensors"
+          },
+          {
+            "path": "vae/example_audio_vae.safetensors",
+            "bytes": 605254808,
+            "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+            "url": "https://huggingface.co/example-org/example-video/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/example_audio_vae.safetensors"
+          }
+        ]
+      }
+    },
+    "native-smoke-v1": {
+      "runtime": "native-comfy-v1",
+      "runtime_sha256": "b1c34c4046b4541015d788d8e026cc1e65cbfb25adf0c37a5a8327899c65f99f",
+      "nodes": [
+        "EmptyImage",
+        "SaveImage",
+        "PreviewImage"
+      ],
+      "models": {
+        "files": []
+      }
+    },
+    "video-fl2va-v1": {
+      "runtime": "native-comfy-v1",
+      "runtime_sha256": "b1c34c4046b4541015d788d8e026cc1e65cbfb25adf0c37a5a8327899c65f99f",
+      "nodes": [
+        "BasicGuider",
+        "BasicScheduler",
+        "CLIPLoader",
+        "CreateVideo",
+        "EmptyImage",
+        "ImageScale",
+        "KSamplerSelect",
+        "LoadAudio",
+        "LoadImage",
+        "ExampleVideoImageToVideo",
+        "ExampleVideoSigmaShift",
+        "PreviewImage",
+        "RandomNoise",
+        "SamplerCustomAdvanced",
+        "SaveAudio",
+        "SaveImage",
+        "SaveVideo",
+        "UNETLoader",
+        "VAEDecode",
+        "VAEDecodeAudio",
+        "VAELoader"
+      ],
+      "models": {
+        "files": [
+          {
+            "path": "diffusion_models/example_video_fl2va.safetensors",
+            "bytes": 20958205608,
+            "sha256": "12944c1f7791637e7de12208aef04da82bd26b95271b1b47d817364315ade993",
+            "url": "https://huggingface.co/example-org/example-video/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/diffusion_models/example_video_fl2va.safetensors"
+          },
+          {
+            "path": "text_encoders/example_text_encoder.safetensors",
+            "bytes": 15687142551,
+            "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
+            "url": "https://huggingface.co/example-org/example-video/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/text_encoders/example_text_encoder.safetensors"
+          },
+          {
+            "path": "vae/example_video_vae.safetensors",
+            "bytes": 5207808496,
+            "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+            "url": "https://huggingface.co/example-org/example-video/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/example_video_vae.safetensors"
+          },
+          {
+            "path": "vae/example_audio_vae.safetensors",
+            "bytes": 605254808,
+            "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+            "url": "https://huggingface.co/example-org/example-video/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/example_audio_vae.safetensors"
+          }
+        ]
+      }
+    }
+  }
+}

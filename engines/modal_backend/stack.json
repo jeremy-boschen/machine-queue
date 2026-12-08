@@ -1,0 +1,28 @@
+{
+  "comfy_revision": "ffe9ae58a5c0699b35301445103ba684ea959f28",
+  "source_machine": "worker-gpu-host",
+  "source_root": "/srv/ai/apps/comfyui-video",
+  "custom_nodes": [],
+  "custom_nodes_policy": "disabled; selected workflow graph uses native nodes only",
+  "torch": "2.14.0+cu130",
+  "torchaudio": "2.11.0+cu130",
+  "torchvision": "0.29.1+cu130",
+  "cuda": "13.0",
+  "linux_resolution": "103 exact packages resolved for Linux x86_64 / Python 3.12",
+  "model_files": [
+    "diffusion_models/example_video_ref2va.safetensors",
+    "text_encoders/example_text_encoder.safetensors",
+    "vae/example_video_vae.safetensors",
+    "vae/example_audio_vae.safetensors"
+  ],
+  "base_image": "python:3.12.12-slim-bookworm@sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301",
+  "source_archive_sha256": "2f3fa132deb57adf9fa30526c9a700781c6d60170829ac35a6e9e7ca417f0246",
+  "source_archive": ".tmp/modal/comfy-source.tar",
+  "source_helpers": [
+    {
+      "path": ".tmp/modal/hook_breaker_ac10a0.py",
+      "sha256": "c8e343fd04e0bbe09c01ba758bf4225eef25976b8832b0d620491ab68357d563",
+      "container_path": "/opt/comfy/hook_breaker_ac10a0.py"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "task": "image.caption@1",
+  "revision": 1,
+  "description": "Ask a vision-language model one question about an image (a caption, a description, facts as JSON), or about text alone when no image is given (rewording, checking). One answer per call: a caption in several passes is several calls, each given what the caller kept of the last.",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["question"],
+    "properties": {
+      "question": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40000,
+        "description": "The question or instruction (the user turn). With an image input it is asked about the image."
+      },
+      "system": {
+        "type": "string",
+        "maxLength": 40000,
+        "description": "System instructions for the model."
+      },
+      "temperature": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2,
+        "description": "Sampling temperature; default 0.6. 0 is greedy decoding."
+      },
+      "max_length": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192,
+        "description": "Most tokens in the answer; default 512."
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "description": "Sampling seed; omit for a random one."
+      },
+      "model": {
+        "type": "string",
+        "description": "Which model answers; each engine's offer lists the ones it has. Omit for the engine's default."
+      }
+    }
+  },
+  "inputs": {"image": {"mime": ["image/*"], "required": false}},
+  "outputs": {"text": {"mime": ["text/plain"]}}
+}

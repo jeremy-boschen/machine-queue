@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "Protocol demonstration",
+  "purpose": "Demonstrate structured progress and an output artifact",
+  "machine": "worker-gpu-host",
+  "profile": "background",
+  "kind": "command",
+  "argv": ["/srv/machine-queue/.venv/Scripts/python.exe", "-u", "examples/progress_job.py"],
+  "cwd": "/srv/machine-queue",
+  "expected_outputs": ["/srv/machine-queue/data/demo-result.txt"],
+  "timeout_seconds": 60,
+  "output_timeout_seconds": 15
+}

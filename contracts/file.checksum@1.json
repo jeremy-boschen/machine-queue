@@ -1,0 +1,22 @@
+{
+  "task": "file.checksum@1",
+  "revision": 1,
+  "description": "Checksums of a file: SHA-256 and others, with its size. The same file gives the same answer on any machine.",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [],
+    "properties": {
+      "algorithms": {
+        "type": "array",
+        "items": {"enum": ["sha256", "sha512", "sha1", "md5", "blake2b", "crc32"]},
+        "minItems": 1,
+        "maxItems": 6,
+        "uniqueItems": true,
+        "description": "Which checksums; omit for sha256 only."
+      }
+    }
+  },
+  "inputs": {"file": {"mime": ["*/*"], "required": true}},
+  "outputs": {"checksum": {"mime": ["application/json"]}}
+}

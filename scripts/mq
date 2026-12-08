@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# mq: Machine Queue from the shell. `mq --help`, or see sdk/mq_client/__main__.py.
+#   mq call image_caption --file x.png --field question="What is in the picture?"
+#   mq status | mq tools | mq job ID [--wait] | mq fetch ID --out DIR | mq ack ID | mq cancel ID
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)"
+if [[ -x "$root/.venv/Scripts/python.exe" ]]; then
+  python="$root/.venv/Scripts/python.exe"
+elif [[ -x "$root/.venv/bin/python" ]]; then
+  python="$root/.venv/bin/python"
+else
+  python="$(command -v python3 || command -v python)"
+fi
+PYTHONPATH="$root/sdk${PYTHONPATH:+:$PYTHONPATH}" exec "$python" -m mq_client "$@"

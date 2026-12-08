@@ -1,0 +1,95 @@
+{
+  "task": "comfy.workflow@1",
+  "revision": 1,
+  "description": "Run a ComfyUI workflow (API format) on a machine's ComfyUI and return every file it outputs: images, video, audio, text. For workflows no task type covers yet (video, music, experiments); input files are uploaded to ComfyUI and named in the graph as \"{{input:input1}}\" ... \"{{input:input8}}\".",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "graph"
+    ],
+    "properties": {
+      "graph": {
+        "type": "object",
+        "description": "The workflow in ComfyUI's API format ({node id: {class_type, inputs}}). A string \"{{input:inputN}}\" anywhere in an input is replaced by the name ComfyUI gave the uploaded input file inputN (input1 to input8)."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Only these node ids' outputs are returned; omit for all."
+      },
+      "keep_save_nodes": {
+        "type": "boolean",
+        "description": "Leave SaveImage nodes writing to ComfyUI's output folder on that machine; by default they become previews and nothing stays there."
+      },
+      "input_names": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$"
+        },
+        "description": "File names (for their extensions) of the input files, e.g. {\"input1\": \"clip.mp4\"}; default <input>.png."
+      }
+    }
+  },
+  "inputs": {
+    "input1": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input2": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input3": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input4": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input5": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input6": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input7": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input8": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    }
+  },
+  "outputs": {
+    "output": {
+      "mime": [
+        "*/*"
+      ],
+      "many": true
+    }
+  }
+}

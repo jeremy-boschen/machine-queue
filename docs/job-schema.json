@@ -1,0 +1,152 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "purpose": {
+      "maxLength": 2000,
+      "minLength": 10,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "pool": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,40}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pool"
+    },
+    "profile": {
+      "default": "gpu",
+      "enum": [
+        "video",
+        "audio",
+        "gpu",
+        "compile",
+        "background",
+        "maintenance"
+      ],
+      "title": "Profile",
+      "type": "string"
+    },
+    "kind": {
+      "default": "command",
+      "enum": [
+        "command",
+        "comfy"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "argv": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 200,
+      "title": "Argv",
+      "type": "array"
+    },
+    "cwd": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cwd"
+    },
+    "workflow": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Workflow"
+    },
+    "priority": {
+      "default": 0,
+      "maximum": 1000,
+      "minimum": -1000,
+      "title": "Priority",
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "default": 86400,
+      "maximum": 604800,
+      "minimum": 1,
+      "title": "Timeout Seconds",
+      "type": "integer"
+    },
+    "output_timeout_seconds": {
+      "default": 300,
+      "maximum": 3600,
+      "minimum": 5,
+      "title": "Output Timeout Seconds",
+      "type": "integer"
+    },
+    "expected_outputs": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Expected Outputs",
+      "type": "array"
+    },
+    "idempotency_key": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Idempotency Key"
+    },
+    "depends_on": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Depends On",
+      "type": "array"
+    },
+    "held": {
+      "default": false,
+      "title": "Held",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "name",
+    "purpose"
+  ],
+  "title": "JobSpec",
+  "type": "object"
+}

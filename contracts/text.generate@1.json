@@ -1,0 +1,23 @@
+{
+  "task": "text.generate@1",
+  "revision": 1,
+  "description": "One reply from a local language model to a prompt and optional system text, as plain text or JSON: prompt rewriting, shot lists, rules, short writing.",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["prompt"],
+    "properties": {
+      "prompt": {"type": "string", "minLength": 1, "maxLength": 200000, "description": "The user message."},
+      "system": {"type": "string", "maxLength": 200000, "description": "System instructions."},
+      "model": {"type": "string", "description": "Which model; each offer lists the ones its engine has. Omit for the engine's default."},
+      "format": {"enum": ["text", "json"], "description": "json asks for a JSON reply; default text."},
+      "think": {"type": "boolean", "description": "Let a reasoning model think before replying (slower); default false."},
+      "temperature": {"type": "number", "minimum": 0, "maximum": 2},
+      "max_tokens": {"type": "integer", "minimum": 1, "maximum": 32768, "description": "Most tokens in the reply."},
+      "context_tokens": {"type": "integer", "minimum": 256, "maximum": 262144, "description": "Context window to allocate; default 4096."},
+      "seed": {"type": "integer", "minimum": 0, "maximum": 2147483647}
+    }
+  },
+  "inputs": {},
+  "outputs": {"text": {"mime": ["text/plain"]}}
+}

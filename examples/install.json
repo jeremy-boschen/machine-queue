@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "Install pinned project dependencies",
+  "purpose": "Synchronize an existing project's environment from its reviewed uv lockfile",
+  "machine": "worker-gpu-host",
+  "profile": "maintenance",
+  "kind": "command",
+  "argv": ["uv", "sync", "--locked"],
+  "cwd": "/srv/machine-queue",
+  "timeout_seconds": 1800,
+  "output_timeout_seconds": 300,
+  "held": true
+}

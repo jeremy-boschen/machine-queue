@@ -1,0 +1,43 @@
+# Builds the runpod-render images (engines/runpod_engine.py) into GitHub's container registry, ghcr.io.
+# The tag is derived from the files the image is made of, so the engine, which computes the same tag from its
+# checkout, always asks RunPod for the image that matches its own code. An existing tag is not rebuilt.
+name: runpod-images
+on:
+  push:
+    branches: [main]
+    paths: [docker/runpod-blender/**, engines/runpod_backend/agent.py, .github/workflows/runpod-images.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag from content
+        id: tag
+        run: |
+          tag="agent-$(cat docker/runpod-blender/Dockerfile engines/runpod_backend/agent.py | sha256sum | cut -c1-16)"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/mq-runpod-blender:$tag" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Skip when built
+        id: have
+        run: |
+          if docker manifest inspect "${{ steps.tag.outputs.image }}" > /dev/null 2>&1; then echo "built=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: docker/setup-buildx-action@v3
+        if: steps.have.outputs.built != '1'
+      - uses: docker/build-push-action@v6
+        if: steps.have.outputs.built != '1'
+        with:
+          context: .
+          file: docker/runpod-blender/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.tag.outputs.image }}
+          provenance: false
+      - run: echo "${{ steps.tag.outputs.image }}" >> "$GITHUB_STEP_SUMMARY"

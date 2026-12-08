@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "machine-queue": {
+      "command": "ssh",
+      "args": ["-T", "-o", "BatchMode=yes", "operator@worker-gpu.example.internal", "/srv/machine-queue/.venv/Scripts/python.exe -m machine_queue.cli mcp"]
+    }
+  }
+}

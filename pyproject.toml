@@ -1,0 +1,31 @@
+[project]
+name = "machine-queue"
+version = "0.1.0"
+description = "Durable resource-aware work scheduling for trusted machines and agents"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "jsonschema>=4.20,<5",
+    "uvicorn>=0.34,<1",
+    "httpx>=0.28,<1",
+    "psutil>=6,<8",
+    "mcp>=1.12,<2",
+    "qrcode[pil]>=8,<9",
+    "cryptography>=44",
+    "pywin32>=308; sys_platform == 'win32'",
+    "zeroconf==0.151.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "playwright>=1.50,<2"]
+
+[project.scripts]
+machine-queue = "machine_queue.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

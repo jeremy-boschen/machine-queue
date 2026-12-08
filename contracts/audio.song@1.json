@@ -1,0 +1,108 @@
+{
+  "task": "audio.song@1",
+  "revision": 1,
+  "description": "Make a song from lyrics and a style description.",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "lyrics": {
+        "type": "string",
+        "maxLength": 100000,
+        "description": "Lyrics, optionally with [verse], [chorus] section tags."
+      },
+      "style": {
+        "type": "string",
+        "maxLength": 10000,
+        "description": "Genre, mood, instruments, voice (Suno tags, ElevenLabs prompt)."
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "instrumental": {
+        "type": "boolean"
+      },
+      "duration_seconds": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 3600,
+        "description": "Target length (ElevenLabs music_length_ms / 1000)."
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 18446744073709551615,
+        "description": "Omit for a random seed; the result reports the seed used."
+      },
+      "model": {
+        "type": "string",
+        "maxLength": 300,
+        "description": "A model by name; omit for the implementation's default. No closed list: offers say which they have."
+      },
+      "adapters": {
+        "type": "array",
+        "maxItems": 64,
+        "description": "Style adapters by name, each with a scale.",
+        "items": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "scale": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            }
+          }
+        }
+      },
+      "output_format": {
+        "type": "string",
+        "pattern": "^audio/[a-z0-9.+-]+$",
+        "description": "A MIME type; default audio/flac."
+      }
+    },
+    "required": []
+  },
+  "inputs": {
+    "reference": {
+      "mime": [
+        "audio/*"
+      ],
+      "required": false,
+      "description": "Audio whose style to follow."
+    },
+    "continue_from": {
+      "mime": [
+        "application/zip",
+        "audio/*"
+      ],
+      "required": false,
+      "description": "An earlier take to continue."
+    }
+  },
+  "outputs": {
+    "audio": {
+      "mime": [
+        "audio/*"
+      ]
+    },
+    "score": {
+      "mime": [
+        "text/*"
+      ]
+    },
+    "bundle": {
+      "mime": [
+        "application/zip"
+      ]
+    }
+  }
+}

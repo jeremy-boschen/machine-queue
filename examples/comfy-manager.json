@@ -1,0 +1,19 @@
+{
+  "port": 8791,
+  "installs": {
+    "comfyui": {
+      "port": 8188,
+      "cwd": "/srv/ai/apps/comfyui-video",
+      "argv": ["/srv/ai/apps/comfyui-video/.venv/Scripts/python.exe", "main.py",
+               "--output-directory", "/srv/ai/generated/comfyui", "--port", "8188",
+               "--enable-cors-header", "--input-directory", "/srv/ai/apps/comfyui/input"],
+      "env": {"HF_HOME": "/srv/ai/models/.hf-cache"},
+      "env_files": {"HF_TOKEN": "/srv/ai/.secrets/hf-token"},
+      "log": "/srv/ai/comfyui.log",
+      "idle_stop_seconds": 300,
+      "hang_seconds": 900,
+      "startup_timeout": 300,
+      "_optional": "health_seconds 5, health_timeout 10, health_failures 3, restart_on_stack_change true, lease_seconds 120, crash_limit 5, crash_window 600, stop_timeout 30"
+    }
+  }
+}

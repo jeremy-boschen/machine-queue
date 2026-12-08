@@ -1,0 +1,193 @@
+{
+  "task": "program.run@1",
+  "revision": 1,
+  "description": "Run a reviewed program release: a repo at a pinned commit with a hashed locked environment and pinned model files (programs/<release>/ in machine-queue). One job may hold several runs that share one model load. Each run's declared outputs come back hash-checked, plus its report. Releases differ by pool: list_tasks shows which are offered where. On a paid pool give cost_estimate_cents and cost_cap_cents.",
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "release"
+    ],
+    "properties": {
+      "release": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+        "description": "Release name, e.g. example-program."
+      },
+      "identity": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "Pin the exact release identity (sha256); refused if the pool has another."
+      },
+      "entry": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+        "description": "Entry name; default the release's first."
+      },
+      "args": {
+        "type": "object",
+        "description": "Arguments for every run, checked against the entry's schema."
+      },
+      "inputs": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^input([1-9]|1[0-6])$"
+        },
+        "propertyNames": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$"
+        },
+        "description": "The entry's input names mapped to the job's input slots, e.g. {\"source\": \"input1\", \"driving\": \"input2\"}."
+      },
+      "runs": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 64,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+            },
+            "args": {
+              "type": "object",
+              "description": "Merged over the top-level args."
+            },
+            "inputs": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^input([1-9]|1[0-6])$"
+              },
+              "propertyNames": {
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "description": "The entry's input names mapped to the job's input slots, e.g. {\"source\": \"input1\", \"driving\": \"input2\"}."
+            }
+          }
+        },
+        "description": "Several runs in one process (models load once). Omit for one run with the top-level args and inputs."
+      },
+      "input_names": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$"
+        },
+        "description": "File names (extensions matter to many programs) for input slots, e.g. {\"input1\": \"input.png\"}."
+      },
+      "smoke": {
+        "type": "boolean",
+        "description": "A first measured run of a release not yet measured on this kind of pool."
+      }
+    }
+  },
+  "inputs": {
+    "input1": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input2": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input3": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input4": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input5": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input6": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input7": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input8": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input9": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input10": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input11": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input12": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input13": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input14": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input15": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    },
+    "input16": {
+      "mime": [
+        "*/*"
+      ],
+      "required": false
+    }
+  },
+  "outputs": {
+    "output": {
+      "mime": [
+        "*/*"
+      ],
+      "many": true
+    }
+  }
+}

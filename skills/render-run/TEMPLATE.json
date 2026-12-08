@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "name": "REPLACE_recipe_name",
+  "version": 1,
+  "purpose": "REPLACE_authorized_purpose",
+  "modalities": ["image"],
+  "project_root": "REPLACE_absolute_project_root",
+  "execution": {
+    "spec": {
+      "version": 2,
+      "kind": "task",
+      "name": "REPLACE_job_name",
+      "purpose": "REPLACE_job_purpose",
+      "pool": "REPLACE_explicit_pool",
+      "task": "REPLACE_registered_task",
+      "revision": 1,
+      "engine": "REPLACE_pinned_engine",
+      "client_ref": "REPLACE_unique_intended_run_key",
+      "timeout_seconds": 3600,
+      "output_timeout_seconds": 300,
+      "payload": {"REPLACE_with_complete_backend_payload": "REPLACE_resolved_values"}
+    },
+    "runtime": {
+      "machine": "REPLACE_worker_identity",
+      "hardware": {"REPLACE_device_fields": "REPLACE_exact_hardware"},
+      "software": {"REPLACE_component": "REPLACE_exact_version_or_commit"},
+      "determinism": {"REPLACE_backend_controls": "REPLACE_explicit_values"}
+    },
+    "artifacts": {
+      "adapter": {"role": "adapter", "path": "REPLACE_absolute_local_adapter_path", "sha256": "REPLACE_sha256"},
+      "model": {"role": "model", "path": "REPLACE_absolute_worker_model_path", "sha256": "REPLACE_sha256"}
+    },
+    "adapter": "adapter"
+  },
+  "verification": {"image": "decoded_pixels_exact"}
+}
